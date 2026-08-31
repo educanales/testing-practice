@@ -16,16 +16,30 @@ function moveLetters(num) {
 }
 
 function compareWord(word, num) {
-  const wordArr = word.split("");
-  const indexOfWord = wordArr.map(letter => letters.indexOf(letter));
-  const newLetters = moveLetters(num);
-  const newWord = indexOfWord.map(index => newLetters[index]);
-  return newWord.join("");
+  const wordArr = word.split(""); // separa el array
+  const upperArr = isUpper(wordArr);
+  const lowerWordArr = wordArr.map(letter => letter.toLowerCase());
+  const indexOfWord = lowerWordArr.map(letter => letters.indexOf(letter)); // crea un array con los index de cada letra
+  const newLetters = moveLetters(num); // mueve las letras el numero de veces ingresado
+  const newWord = indexOfWord.map(index => newLetters[index]); //crea un array con las letras movidas
+  const finalWord = newWord.map(letter => {
+
+  })
+  return newWord.join(""); //pasa el array a string
 }
 
+function isUpper(array) {
+  return array.map(letter => {
+    if (letter === letter.toUpperCase())
+      return letter;
+  });
+}
+
+console.log(isUpper(["X", "y", "z"]));
 
 
-// console.log(compareWord("palabra", 5));
+
+// console.log(compareWord("Xyz", 3));
 // console.log(moveLetters());
 
 module.exports = moveLetters;
@@ -37,5 +51,8 @@ module.exports = compareWord;
 // pegar XYZ al principio [x]
 // crear otra funcion que reciba una palabra [x]
 // convertir el string en array [x]
-// comparar cada letra del nuevo array con letters y guardar el index []
-// cambiar cada letra por la del newArray []
+// comparar cada letra del nuevo array con letters y guardar el index [x]
+// cambiar cada letra por la del newArray [x]
+// comprobar si word tiene mayusculas, si tiene guardar el index
+// pasar word a minusculas
+// 
