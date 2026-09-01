@@ -28,14 +28,19 @@ function compareWord(word, num) {
   return newWord.join(""); //pasa el array a string
 }
 
+
+const myArray = ["X", "y", "z"];
+
 function isUpper(array) {
-  return array.map(letter => {
-    if (letter === letter.toUpperCase())
-      return letter;
-  });
+  return array.reduce((acumulador, letra, index) => {
+    if (letra === letra.toUpperCase()) {
+      acumulador.push(index);
+    }
+    return acumulador;
+  }, []);
 }
 
-console.log(isUpper(["X", "y", "z"]));
+console.log(isUpper(myArray));
 
 
 
@@ -53,6 +58,6 @@ module.exports = compareWord;
 // convertir el string en array [x]
 // comparar cada letra del nuevo array con letters y guardar el index [x]
 // cambiar cada letra por la del newArray [x]
-// comprobar si word tiene mayusculas, si tiene guardar el index
-// pasar word a minusculas
-// 
+// comprobar si word tiene mayusculas, si tiene guardar el index [x]
+// pasar word a minusculas []
+// comparar indices guardados con los de word y convertilos a mayusculas
