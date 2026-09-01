@@ -17,15 +17,21 @@ function moveLetters(num) {
 
 function compareWord(word, num) {
   const wordArr = word.split(""); // separa el array
-  const upperArr = isUpper(wordArr);
+  const indices = isUpper(wordArr);
   const lowerWordArr = wordArr.map(letter => letter.toLowerCase());
   const indexOfWord = lowerWordArr.map(letter => letters.indexOf(letter)); // crea un array con los index de cada letra
   const newLetters = moveLetters(num); // mueve las letras el numero de veces ingresado
   const newWord = indexOfWord.map(index => newLetters[index]); //crea un array con las letras movidas
-  const finalWord = newWord.map(letter => {
-
-  })
-  return newWord.join(""); //pasa el array a string
+  const finalWord = newWord.map((letter, index) => {
+    for (let i = 0; i <= indices.length; i++) {
+      if (index === indices[i]) {
+        return letter.toUpperCase();
+      } else {
+        return letter;
+      }
+    }
+  });
+  return finalWord.join(""); //pasa el array a string
 }
 
 
@@ -40,11 +46,9 @@ function isUpper(array) {
   }, []);
 }
 
-console.log(isUpper(myArray));
+// console.log(isUpper(myArray));
 
-
-
-// console.log(compareWord("Xyz", 3));
+console.log(compareWord("Xyz", 3));
 // console.log(moveLetters());
 
 module.exports = moveLetters;
