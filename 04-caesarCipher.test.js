@@ -13,4 +13,8 @@ const compareWord = require("./04-caesarCipher");
 
 test("Shift 3 letters and cipher the word palabra", () => {
   expect(compareWord("xyz", 3)).toBe("abc");
-})
+});
+
+test("Check case preservation", () => {
+  expect(compareWord("HeLLo", 3)).toBe("KhOOr");
+});
