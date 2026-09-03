@@ -10,25 +10,35 @@ const letters = [
   "s", "t", "u", "v", "w", "x", "y", "z"
 ];
 
-
-function moveLetters(num) {
-  return letters.slice(num).concat(letters.slice(0, num));
-}
-
 function compareWord(word, num) {
-  const wordArr = word.split(""); // separa el array
+  const wordArr = word.split("");
   const indices = isUpper(wordArr);
+  // console.log(indices);
   const lowerWordArr = wordArr.map(letter => letter.toLowerCase());
-  const indexOfWord = lowerWordArr.map(letter => letters.indexOf(letter)); // crea un array con los index de cada letra
-  const newLetters = moveLetters(num); // mueve las letras el numero de veces ingresado
-  const newWord = indexOfWord.map(index => newLetters[index]); //crea un array con las letras movidas
+  const indexOfWord = lowerWordArr.map(letter => letters.indexOf(letter));
+  // console.log(indexOfWord);
+  const newLetters = moveLetters(num);
+  // console.log(newLetters);
+  // const newWord = indexOfWord.map(index => newLetters[index]);
+  const newWord = getNewWord(indexOfWord, lowerWordArr, newLetters);
+  console.log(newWord);
   const finalWord = casePreservation(newWord, indices);
-  console.log(finalWord);
-  return finalWord.join(""); //pasa el array a string
+  // console.log(finalWord);
+  return finalWord.join("");
 }
 
-// iterar word y ver si su index es igual a un elemento del array indices
-//
+// separo la palabra en un array
+// verifico si tiene mayusculas
+
+function getNewWord(indexWord, originalWord, newLetters) {
+  return indexWord.map((char, index) => {
+    if (char === -1) {
+      return originalWord[index];
+    } else {
+      return newLetters[index];
+    }
+  })
+}
 
 function casePreservation(wordArray, indexArray) {
   return wordArray.map((letter, index) => {
@@ -38,44 +48,24 @@ function casePreservation(wordArray, indexArray) {
   });
 }
 
-
-const myArray = ["X", "y", "z"];
-
 function isUpper(array) {
+  const pattern = /^[A-Za-z]$/;
   return array.reduce((acumulador, letra, index) => {
-    if (letra === letra.toUpperCase()) {
+    if (letra === letra.toUpperCase() && pattern.test(letra)) {
       acumulador.push(index);
     }
     return acumulador;
   }, []);
 }
 
+function moveLetters(num) {
+  return letters.slice(num).concat(letters.slice(0, num));
+}
+
 // console.log(isUpper(myArray));
 
-console.log(compareWord("HeLLo", 3));
+console.log(compareWord("Hello, World!", 3));
 // console.log(moveLetters());
-
-
-// ****
-// const finalWord = newWord.reduce((acumulador, letter, index) => {
-//     return indices.forEach(item => {
-//       if (index === item) {        
-//         acumulador.push(letter.toUpperCase());
-//       } else {
-//           acumulador.push(letter);
-//         }
-//       return acumulador;
-//     });
-//   }, []);
-
-// ***
-// for (let i = 0; i <= indices.length; i++) {
-//       if (index === indices[i]) {
-//         letter.toUpperCase();
-//       } else {
-//         letter;
-//       }
-//     }
 
 module.exports = moveLetters;
 module.exports = compareWord;
@@ -89,5 +79,6 @@ module.exports = compareWord;
 // comparar cada letra del nuevo array con letters y guardar el index [x]
 // cambiar cada letra por la del newArray [x]
 // comprobar si word tiene mayusculas, si tiene guardar el index [x]
-// pasar word a minusculas []
-// comparar indices guardados con los de word y convertilos a mayusculas
+// pasar word a minusculas [*]
+// comparar indices guardados con los de word y convertilos a mayusculas [*]
+// verificar puntos y otros caracteres
