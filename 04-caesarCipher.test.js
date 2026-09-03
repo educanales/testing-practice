@@ -18,3 +18,7 @@ test("Shift 3 letters and cipher the word palabra", () => {
 test("Check case preservation", () => {
   expect(compareWord("HeLLo", 3)).toBe("KhOOr");
 });
+
+test("Check punctuation", () => {
+  expect(compareWord("Hello, World!", 3)).toBe("Khoor, Zruog!");
+});
