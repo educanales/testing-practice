@@ -15,13 +15,14 @@ function compareWord(word, num) {
   const indices = isUpper(wordArr);
   // console.log(indices);
   const lowerWordArr = wordArr.map(letter => letter.toLowerCase());
+  // console.log(lowerWordArr);
   const indexOfWord = lowerWordArr.map(letter => letters.indexOf(letter));
   // console.log(indexOfWord);
   const newLetters = moveLetters(num);
   // console.log(newLetters);
   // const newWord = indexOfWord.map(index => newLetters[index]);
   const newWord = getNewWord(indexOfWord, lowerWordArr, newLetters);
-  console.log(newWord);
+  // console.log(newWord);
   const finalWord = casePreservation(newWord, indices);
   // console.log(finalWord);
   return finalWord.join("");
@@ -35,7 +36,7 @@ function getNewWord(indexWord, originalWord, newLetters) {
     if (char === -1) {
       return originalWord[index];
     } else {
-      return newLetters[index];
+      return newLetters[char];
     }
   })
 }
@@ -65,7 +66,7 @@ function moveLetters(num) {
 // console.log(isUpper(myArray));
 
 console.log(compareWord("Hello, World!", 3));
-// console.log(moveLetters());
+// console.log(moveLetters(3));
 
 module.exports = moveLetters;
 module.exports = compareWord;
