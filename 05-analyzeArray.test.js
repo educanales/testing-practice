@@ -1,4 +1,4 @@
-const { analyzeArray, getAverage, getMin } = require("./05-analyzeArray.js");
+const { analyzeArray, getAverage, getMin, getMax } = require("./05-analyzeArray.js");
 const testingArray = [1, 3, 4, 5, 7];
 
 
@@ -8,4 +8,8 @@ test("return the average", () => {
 
 test("return the minimum number", () => {
   expect(getMin(testingArray)).toBe(1);
+});
+
+test("return the maximum number", () => {
+  expect(getMax(testingArray)).toBe(7);
 });
