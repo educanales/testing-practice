@@ -2,6 +2,15 @@
 function analyzeArray(array) {
   const average = getAverage(array)
   const min = getMin(array);
+  const max = getMax(array);
+  const length = getLength(array);
+
+  return {
+    average: average,
+    min: min,
+    max: max,
+    length: length,
+  }
 }
 
 function getAverage(array) {
@@ -17,7 +26,11 @@ function getMax(array) {
   return Math.max(...array);
 }
 
+function getLength(array) {
+  return array.length;
+}
+
+console.log(analyzeArray([1, 8, 3, 4, 2, 6]));
 
 
-
-module.exports = { analyzeArray, getAverage, getMin, getMax };
+module.exports = { analyzeArray, getAverage, getMin, getMax, getLength };
