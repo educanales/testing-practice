@@ -10,11 +10,11 @@ function getAverage(array) {
 }
 
 function getMin(array) {
- return Math.min(...array);
+  return Math.min(...array);
 }
 
 function getMax(array) {
-
+  return Math.max(...array);
 }
 
 
