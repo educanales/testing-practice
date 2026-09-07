@@ -47,7 +47,7 @@ function moveLetters(num) {
   return letters.slice(num).concat(letters.slice(0, num));
 }
 
-console.log(compareWord("Hello, World!", 3));
+// console.log(compareWord("Hello, World!", 3));
 
 
 module.exports = moveLetters;
